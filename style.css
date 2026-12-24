@@ -1,0 +1,264 @@
+.titleandpg {
+    text-align: center;
+    color: #d381c8;
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+.maintitle {
+    font-size: 70px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+         radial-gradient(
+            circle at 20% 20%,
+            #ffe4ed,
+            transparent 45%
+         ),
+         radial-gradient(
+            circle at 80% 80%,
+            #f8d9e8,
+            transparent 45%
+         ),
+         linear-gradient(
+            135deg,
+            #fff5f7,
+            #fce4ec,
+            #fff0f5
+         );
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.gift {
+    display: block;
+    margin: 40px auto;
+    padding: 40px 60px;
+    font-size: 37px;
+    background-color: #d381c8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 6px 19px 5px rgba(0, 0, 0, 0.1);
+}
+
+#picture-button {
+    display: block;
+    margin: 40px auto;
+    padding: 40px 60px;
+    font-size: 37px;
+    background-color: #d381c8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 6px 19px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Gift Screen starts hidden */
+
+#gift-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#welcome-screen {
+    display: block;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#bunny {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#gift-screen,
+#bunny {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Smooth screen transitions */
+
+#welcome-screen,
+#gift-screen {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Button styling */
+
+#open-gift {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#open-gift:hover {
+    transform: scale(1.08);
+}
+
+
+/* Center the gift screen */
+#gift-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.bunny-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;        /* Wraps into a 2x2 grid on phones instead of squishing */
+    gap: 16px;              /* Space between each photo */
+    max-width: 900px;
+    margin: 90px auto 40px; /* Extra top space so the open letter doesn't overlap */
+}
+
+.bunny-container img {
+    width: 190px;           /* Change these two numbers to resize all 4 photos */
+    height: 230px;
+    object-fit: cover;      /* Crops neatly to fit the box without stretching */
+    border-radius: 12px;
+    border: 5px solid #fff9fb;
+    box-shadow: 0 8px 20px rgba(217, 79, 133, 0.2);
+    transition: transform 0.25s ease;
+}
+
+/* Envelope container (back) */
+.envelope {
+    display: block;
+    position: relative;
+    width: 380px;
+    max-width: 90vw;
+    height: 250px;
+    margin: 130px auto 30px;
+    padding: 0;
+    background: #e285a8;
+    border: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(217, 79, 133, 0.25);
+    cursor: pointer;
+    overflow: visible;
+    perspective: 800px;
+}
+
+/* Letter tucked inside (closed state) */
+.letter {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    height: 210px;
+    background: #fff9fb;
+    color: #d94f85;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(217, 79, 133, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 22px;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow: hidden;
+    z-index: 2;
+    transition: transform 0.5s ease, height 0.5s ease;
+}
+
+.letter-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Front V-shaped pocket that hides the letter */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f4a6c1;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 12px 12px;
+    z-index: 3;
+}
+
+/* Top triangular flap */
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #e77ca6;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.5s ease, z-index 0.5s;
+    z-index: 4;
+}
+
+/* Heart seal */
+.envelope-heart {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 38px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+/* Open state animations */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    animation: pullOutLetter 1s ease 0.3s forwards;
+    overflow-y: auto;
+}
+
+@keyframes pullOutLetter {
+    0% {
+        transform: translateY(0);
+        height: 210px;
+        z-index: 2;
+    }
+    45% {
+        transform: translateY(-200px);
+        height: 210px;
+        z-index: 2;
+    }
+    50% {
+        transform: translateY(-200px);
+        height: 210px;
+        z-index: 10;
+    }
+    100% {
+        transform: translateY(20px);
+        height: 360px;
+        z-index: 10;
+    }
+}
+
+.envelope-hint {
+    color: #d94f85;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.letter-text{
+    font-size: 24px;
+}
